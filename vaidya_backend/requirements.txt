@@ -1,0 +1,14 @@
+fastapi==0.111.0
+uvicorn==0.29.0
+pydantic==2.7.0
+requests==2.31.0
+numpy==1.26.4
+# CPU-only torch — install separately:
+# pip install torch==2.2.2 torchaudio==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+torch==2.2.2
+torchaudio==2.2.2
+onnxruntime==1.17.3
+soundfile==0.12.1
+python-multipart==0.0.9
+pytest==8.2.0
+httpx==0.27.0

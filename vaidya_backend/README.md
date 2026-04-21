@@ -22,7 +22,7 @@ curl -fsSL https://ollama.ai/install.sh | sh
 
 ### 2. Pull the Gemma model (~2.5GB, takes ~15 mins)
 ```bash
-ollama pull gemma4:e4b-instruct-q4_K_M
+ollama pull gemma4:e4b-it-q4_K_M
 ```
 
 ### 3. Download Silero VAD model

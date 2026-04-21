@@ -2,7 +2,7 @@
 # Tests the Definition of Done from Doc2 spec §12
 #
 # Run with: pytest tests/ -v
-# (Ollama must be running with gemma4:e4b-instruct-q4_K_M pulled for Gemma tests)
+# (Ollama must be running with gemma4:e4b-it-q4_K_M pulled for Gemma tests)
 import base64
 import io
 import sys
@@ -179,7 +179,7 @@ class TestAPIEndpoints:
         assert data["status"] == "ok"
         assert "gemma_loaded" in data
         assert "model" in data
-        assert data["model"] == "gemma4:e4b-instruct-q4_K_M"
+        assert data["model"] == "gemma4:e4b-it-q4_K_M"
 
     def test_process_chunk_silent_returns_vad_false(self, client):
         """Silent audio must never crash — always return vad_passed: false."""
@@ -221,12 +221,12 @@ class TestAPIEndpoints:
 # ── Definition of Done checklist ─────────────────────────────────────────────
 # Run these manually once Ollama is up with the model pulled:
 #
-#   ollama pull gemma4:e4b-instruct-q4_K_M
+#   ollama pull gemma4:e4b-it-q4_K_M
 #   python main.py  (in another terminal)
 #   pytest tests/ -v -k "not TestAPIEndpoints"  # unit tests only
 #
 # Then test live endpoints:
 #   curl http://localhost:8765/health
-#   # Expected: {"status":"ok","gemma_loaded":true,"model":"gemma4:e4b-instruct-q4_K_M"}
+#   # Expected: {"status":"ok","gemma_loaded":true,"model":"gemma4:e4b-it-q4_K_M"}
 #
 #   # See README.md for full DoD test script

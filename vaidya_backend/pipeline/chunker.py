@@ -1,7 +1,8 @@
 # pipeline/chunker.py — Orchestrates the full 30-second audio chunk pipeline
-# Flow: base64 decode → WAV bytes → numpy PCM → VAD → Gemma → extract → update session state
+# Flow: base64 decode → WAV bytes → numpy PCM → VAD → Whisper (transcription) → Gemma (extraction)
 import base64
 import io
+import time
 import sys
 import os
 import numpy as np
@@ -10,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from config import SAMPLE_RATE, MAX_CONTEXT_CHARS, VAD_THRESHOLD
 from models.vad import SileroVAD
 from pipeline.extractor import extract_from_chunk, empty_extractions
+from pipeline.transcriber import transcribe_with_stats
 from storage.session_store import get_or_create
 
 # Single shared VAD instance (loads ONNX model once)
@@ -66,17 +68,28 @@ def process_chunk(session_id: str, chunk_index: int, audio_base64: str) -> dict:
             "context_summary": "",
         }
 
-    # ── Step 4: Gemma transcription + entity extraction ──────────────────────
+    # ── Step 4: Whisper — transcribe Hindi speech to text ───────────────────
+    transcript, whisper_secs = transcribe_with_stats(audio_np)
+    print(f"[Whisper] Transcribed chunk {chunk_index} in {whisper_secs:.1f}s: {transcript[:80]}")
+
+    if not transcript.strip():
+        # Whisper found nothing despite VAD passing — treat as silent
+        return {
+            "vad_passed": False,
+            "transcript": "",
+            "extractions": empty_extractions(),
+            "context_summary": "",
+        }
+
+    # ── Step 5: Gemma entity extraction from real transcript ─────────────────
     state = get_or_create(session_id)
     state.chunk_count = chunk_index + 1
 
-    # Build context from rolling summary
     context = state.context_summary[-500:] if state.context_summary else ""
-    entities = state.entity_registry[-20:]  # Pass recent known entities
+    entities = state.entity_registry[-20:]
 
-    # Convert audio back to text via Gemma (transcription + extraction in one call)
     result = extract_from_chunk(
-        text=f"[Audio chunk {chunk_index} — transcribe and extract from Hindi speech]",
+        text=transcript,
         context=context,
         entities=entities,
     )

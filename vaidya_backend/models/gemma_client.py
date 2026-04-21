@@ -24,6 +24,7 @@ class GemmaClient:
             "model": self.model,
             "prompt": prompt,
             "stream": False,
+            "think": False,   # Disable chain-of-thought — cuts latency by 3-5x on CPU
             "options": {
                 "temperature": 0.1,   # Low temp for deterministic medical extraction
                 "num_predict": 1024,

@@ -92,7 +92,7 @@ def call_health():
         if data["gemma_loaded"]:
             ok(f"Gemma loaded: {data['model']}")
         else:
-            warn("Gemma NOT loaded — run: ollama pull gemma4:e4b-it-q4_K_M")
+            warn("Gemma NOT loaded — run: ollama pull gemma4:e2b")
         return True
     except Exception as e:
         err(f"Cannot reach server: {e}")

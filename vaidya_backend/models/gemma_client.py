@@ -6,6 +6,12 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_TIMEOUT
 
+# Token budgets by call type:
+# - CHUNK: JSON extraction only → fits in ~300-350 tokens → budget 400
+# - END_SESSION: batch (complaint + all Hindi + full summary) → budget 700
+NUM_PREDICT_CHUNK = 400
+NUM_PREDICT_END_SESSION = 700
+
 
 class GemmaClient:
     """Thin wrapper around Ollama's REST API for Gemma 4 inference."""
@@ -15,10 +21,16 @@ class GemmaClient:
         self.model = OLLAMA_MODEL
         self.timeout = OLLAMA_TIMEOUT
 
-    def generate(self, prompt: str) -> str:
+    def generate(self, prompt: str, num_predict: int = NUM_PREDICT_CHUNK) -> str:
         """
         Send a prompt to Gemma via Ollama and return the response text.
         Raises RuntimeError on timeout or HTTP errors.
+
+        Args:
+            prompt:      The full prompt string.
+            num_predict: Max tokens to generate. Use NUM_PREDICT_CHUNK for
+                         per-chunk extraction (400), NUM_PREDICT_END_SESSION (700)
+                         for the batch end-session call.
         """
         payload = {
             "model": self.model,
@@ -27,7 +39,7 @@ class GemmaClient:
             "think": False,   # Disable chain-of-thought — cuts latency by 3-5x on CPU
             "options": {
                 "temperature": 0.1,   # Low temp for deterministic medical extraction
-                "num_predict": 1024,
+                "num_predict": num_predict,
             },
         }
         try:
@@ -60,3 +72,22 @@ class GemmaClient:
             return any(self.model in m.get("name", "") for m in models)
         except Exception:
             return False
+
+    def gpu_info(self) -> dict:
+        """
+        Query Ollama for running model GPU vs CPU split.
+        Returns dict with processor info, useful for /health diagnostics.
+        """
+        try:
+            resp = requests.get(f"{self.base_url}/api/ps", timeout=5)
+            if resp.status_code == 200:
+                models = resp.json().get("models", [])
+                for m in models:
+                    if self.model in m.get("name", ""):
+                        return {
+                            "size_vram": m.get("size_vram", 0),
+                            "processor": m.get("details", {}).get("families", ["cpu"])[0],
+                        }
+        except Exception:
+            pass
+        return {}

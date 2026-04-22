@@ -49,9 +49,17 @@ def health():
     Frontend polls this on app start to confirm backend and Gemma are ready.
     Returns gemma_loaded: true only if Ollama is running with the model pulled.
     """
+    loaded = gemma.is_loaded()
+    if loaded:
+        gpu = gemma.gpu_info()
+        vram = gpu.get("size_vram", 0)
+        if vram and vram > 0:
+            print(f"[Health] GPU offload active — {vram / 1024**3:.1f} GB in VRAM")
+        else:
+            print("[Health] Running on CPU only (no GPU offload detected)")
     return HealthResponse(
         status="ok",
-        gemma_loaded=gemma.is_loaded(),
+        gemma_loaded=loaded,
         model=gemma.model,
     )
 
@@ -170,12 +178,36 @@ def end_session_endpoint(req: EndSessionRequest):
 # ── Entry point ───────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     import uvicorn
+    import socket
 
-    print(f"Starting VaidyaAI Backend on {BACKEND_HOST}:{BACKEND_PORT}")
-    print(f"Ollama model: {gemma.model}")
-    print(f"Gemma loaded: {gemma.is_loaded()}")
-    print("Find your laptop IP with: ipconfig | findstr IPv4")
-    print("Update Android app with that IP and port 8765")
+    # Get local IP for Android app config
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        local_ip = s.getsockname()[0]
+        s.close()
+    except Exception:
+        local_ip = "<your laptop IP>"
+
+    loaded = gemma.is_loaded()
+    gpu = gemma.gpu_info() if loaded else {}
+    vram_gb = gpu.get("size_vram", 0) / 1024**3 if gpu.get("size_vram") else 0
+
+    print()
+    print("=" * 55)
+    print("  VaidyaAI Backend v1.0")
+    print("=" * 55)
+    print(f"  Server:     http://{local_ip}:{BACKEND_PORT}")
+    print(f"  Model:      {gemma.model}  (Q4_K_M, 5.1B)")
+    print(f"  Gemma:      {'\u2713 loaded' if loaded else '\u2717 NOT loaded — run: ollama pull ' + gemma.model}")
+    if vram_gb > 0:
+        print(f"  GPU:        ✓ {vram_gb:.1f} GB in VRAM (fast inference ✓)")
+    else:
+        print("  GPU:        CPU only — set OLLAMA_GPU_LAYERS=99 env var for GPU")
+    print(f"  Docs:       http://{local_ip}:{BACKEND_PORT}/docs")
+    print("=" * 55)
+    print("  Hardcode this IP in the Android app and start recording.")
+    print()
 
     uvicorn.run(
         "main:app",

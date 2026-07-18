@@ -12,11 +12,12 @@ import os
 import numpy as np
 import sys
 
+# Get the root path of the project (VaidyaAi -Backend)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+VAANI_MODEL_PATH = os.path.join(PROJECT_ROOT, "models", "vaani-hindi-ct2")
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from config import SAMPLE_RATE
-
-# Model is cached at: ~/.cache/huggingface/hub/ after first download
-WHISPER_MODEL_SIZE = os.environ.get("WHISPER_MODEL", "base")
 
 # Lazy-loaded singleton
 _model = None
@@ -26,9 +27,17 @@ def _get_model():
     global _model
     if _model is None:
         from faster_whisper import WhisperModel
-        print(f"[Whisper] Loading '{WHISPER_MODEL_SIZE}' model (first run = auto-download)...")
+        print(f"[Whisper] Loading Vaani model from {VAANI_MODEL_PATH}...")
+        
+        # Ensure the model exists before trying to load it
+        if not os.path.exists(VAANI_MODEL_PATH):
+            raise FileNotFoundError(
+                f"Vaani model not found at {VAANI_MODEL_PATH}. "
+                "Please run the ct2-transformers-converter command first."
+            )
+            
         _model = WhisperModel(
-            WHISPER_MODEL_SIZE,
+            VAANI_MODEL_PATH,
             device="cpu",
             compute_type="int8",   # int8 = 2x faster on CPU, minimal accuracy loss
         )
@@ -49,29 +58,35 @@ def transcribe(audio: np.ndarray) -> str:
     """
     model = _get_model()
 
-    # faster-whisper needs float32 in [-1.0, 1.0]
+    # Preprocessing 1: Convert to float32
     if audio.dtype != np.float32:
         audio = audio.astype(np.float32)
-    if np.abs(audio).max() > 1.0:
-        audio = audio / 32768.0
+    
+    # Preprocessing 2: Normalize to [-1.0, 1.0] max amplitude
+    # (If it was int16, this inherently scales it down too)
+    max_amp = np.abs(audio).max()
+    if max_amp > 0:
+        audio = audio / max_amp
+        
+    # Preprocessing 3: Simple Noise Gate
+    # Zero out background static that is less than 5% of the max volume
+    # This prevents Whisper from trying to transcribe air conditioners/hissing
+    audio[np.abs(audio) < 0.05] = 0.0
 
     segments, info = model.transcribe(
         audio,
         language="hi",              # Force Hindi — avoids mis-detection
-        beam_size=3,                # Reduced from 5 → faster, still accurate
-        best_of=3,
+        task="transcribe",
+        beam_size=1,                # fastest, good enough for Vaani
+        best_of=1,                  # match beam_size
         temperature=0.0,            # Greedy decoding — deterministic, faster
         vad_filter=True,            # Built-in VAD — extra safety on silent sections
         vad_parameters={
             "min_silence_duration_ms": 500,
         },
         word_timestamps=False,      # Not needed for our use case
-        condition_on_previous_text=True,  # Better continuity across chunks
-        initial_prompt=(
-            "यह एक डॉक्टर और मरीज़ की बातचीत है। "
-            "डॉक्टर दवाइयाँ, खुराक और सेहत की सलाह दे रहे हैं। "
-            "Doctor is prescribing medicines. Medical consultation in Hindi."
-        ),  # Primes Whisper with medical context → better accuracy on drug names
+        condition_on_previous_text=True,  # Re-enabled: Vaani uses initial_prompt to prevent loops
+        initial_prompt="यह एक डॉक्टर और मरीज़ की बातचीत है। दवाइयाँ, बीमारी, इलाज।" # Vaani optimized prompt
     )
 
     transcript = " ".join(seg.text.strip() for seg in segments).strip()

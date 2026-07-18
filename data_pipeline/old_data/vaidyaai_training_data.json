@@ -1,0 +1,284 @@
+[
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर बुखार है तीन दिन से, 102 degree।\nडॉक्टर: Paracetamol 500mg लो, दिन में तीन बार खाने के बाद। पांच दिन तक।\nमरीज: ठीक है सर।\nडॉक्टर: पानी खूब पियो, आराम करो।",
+    "medications": [
+      {
+        "name": "Paracetamol",
+        "dosage": "500mg",
+        "frequency": "thrice daily",
+        "timing": "after food",
+        "duration": "5 days",
+        "hindi_instruction": "खाना खाने के बाद Paracetamol की एक गोली दिन में तीन बार लें।"
+      }
+    ],
+    "vitals": [
+      {
+        "type": "temperature",
+        "value": "102",
+        "unit": "fahrenheit"
+      }
+    ],
+    "instructions": [
+      {
+        "text": "Drink plenty of water and rest",
+        "hindi_text": "खूब पानी पियें और आराम करें",
+        "urgency": "routine",
+        "category": "activity"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपको 3 दिन से बुखार है। आपको पैरासिटामोल 500mg दिन में तीन बार खाने के बाद लेनी है। खूब पानी पिएं और आराम करें।",
+    "scenario": "Fever 3 days bukhar, Paracetamol 500mg"
+  },
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर, बहुत थकान आ रही है, पेशाब बार-बार जा रहा हूं, और भूख बहुत लगती है।\nडॉक्टर: आपके ब्लड शुगर के लेवल चेक कराएं। जी हां, Type 2 diabetes है। Metformin 500mg लीजिए, सुबह और शाम खाने के बाद। दो महीने तक।\nमरीज: ठीक है सर, धन्यवाद।",
+    "medications": [
+      {
+        "name": "Metformin",
+        "dosage": "500mg",
+        "frequency": "twice daily",
+        "timing": "after food",
+        "duration": "2 months",
+        "hindi_instruction": "खाना खाने के बाद Metformin की एक गोली सुबह और एक शाम को लें। 60 दिन तक।"
+      }
+    ],
+    "vitals": [],
+    "instructions": [
+      {
+        "text": "Monitor blood sugar regularly and maintain a healthy diet",
+        "hindi_text": "नियमित रूप से ब्लड शुगर की जांच करें और स्वस्थ आहार लें",
+        "urgency": "routine",
+        "category": "lifestyle"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपको Type 2 diabetes है। आपको Metformin 500mg खाने के बाद सुबह और शाम को लेनी है। नियमित रूप से ब्लड शुगर चेक करें और स्वस्थ आहार लें।",
+    "scenario": "Type 2 diabetes sugar ki bimari, Metformin 500mg"
+  },
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर, बुखार था, अब उतर गया लेकिन पूरे शरीर में दर्द हो रहा है।\nडॉक्टर: Paracetamol 650mg लीजिए, दिन में दो बार, खाने के बाद। तीन दिन तक लें।\nमरीज: ठीक है सर, शरीर का दर्द ठीक हो जाएगा?\nडॉक्टर: हां, दर्द कम हो जाएगा। गर्म पानी पीएं और आराम करें।",
+    "medications": [
+      {
+        "name": "Paracetamol",
+        "dosage": "650mg",
+        "frequency": "twice daily",
+        "timing": "after food",
+        "duration": "3 days",
+        "hindi_instruction": "खाना खाने के बाद Paracetamol की एक गोली दिन में दो बार 3 दिन तक लें।"
+      }
+    ],
+    "vitals": [],
+    "instructions": [
+      {
+        "text": "Drink warm water and take rest",
+        "hindi_text": "गर्म पानी पिएं और आराम करें",
+        "urgency": "routine",
+        "category": "activity"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपको बुखार के बाद शरीर में दर्द हो रहा है। डॉक्टर ने Paracetamol 650mg दिन में दो बार खाने के बाद तीन दिन तक लेने को कहा है। गर्म पानी पिएं और आराम करें।",
+    "scenario": "Body ache sharir dard bukhar ke baad, Paracetamol 650mg"
+  },
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर, ब्लड प्रेशर हाई है... कल 160 by 90 था। सिर भी घूम रहा है।\nडॉक्टर: आपको Amlodipine 5mg देना चाहूंगा। रोज सुबह खाली पेट एक गोली लें।\nमरीज: सर, ये गोली कब तक लेनी है?\nडॉक्टर: जब तक मैं न कहूं, लगातार लेते रहें। नमक कम खाएं और नियमित चेकअप करवाएं।",
+    "medications": [
+      {
+        "name": "Amlodipine",
+        "dosage": "5mg",
+        "frequency": "once daily",
+        "timing": "morning on empty stomach",
+        "duration": "long term",
+        "hindi_instruction": "सुबह खाली पेट Amlodipine की एक गोली रोजाना लें।"
+      }
+    ],
+    "vitals": [
+      {
+        "type": "blood_pressure",
+        "value": "160/90",
+        "unit": "mmHg"
+      }
+    ],
+    "instructions": [
+      {
+        "text": "Reduce salt intake and monitor blood pressure regularly",
+        "hindi_text": "नमक कम करें और नियमित ब्लड प्रेशर चेक करवाएं",
+        "urgency": "routine",
+        "category": "lifestyle"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपका ब्लड प्रेशर 160/90 mmHg है और सिर घूम रहा है। आपको Amlodipine 5mg सुबह खाली पेट रोजाना लेनी है। नमक कम करें और नियमित चेकअप करवाएं।",
+    "scenario": "Hypertension BP high 160/90, Amlodipine 5mg"
+  },
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर, बहुत सर्दी लग रही है, बुखार आ रहा है ऊपर-नीचे, 3 दिन से।\nडॉक्टर: मलेरिया की जांच हुई है?\nमरीज: हां सर, पाजिटिव आया है।\nडॉक्टर: Artemether-Lumefantrine लो, 80/480mg, दिन में दो बार, खाने के बाद। तीन दिन तक लेना।\nमरीज: ठीक है सर।",
+    "medications": [
+      {
+        "name": "Artemether-Lumefantrine",
+        "dosage": "80/480mg",
+        "frequency": "twice daily",
+        "timing": "after food",
+        "duration": "3 days",
+        "hindi_instruction": "खाने के बाद Artemether-Lumefantrine (80/480mg) की एक गोली दिन में दो बार, तीन दिन तक लें।"
+      }
+    ],
+    "vitals": [],
+    "instructions": [
+      {
+        "text": "Take medication regularly and stay hydrated",
+        "hindi_text": "दवा नियम से लें और खूब पानी पिएं",
+        "urgency": "routine",
+        "category": "medication"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपको मलेरिया है, जिसमें सर्दी और बुखार हो रहा है। आपको Artemether-Lumefantrine (80/480mg) खाने के बाद दिन में दो बार तीन दिन तक लेनी है। दवा नियम से लें और खूब पानी पिएं।",
+    "scenario": "Malaria chills sardi lag ke bukhar, Artemether-Lumefantrine"
+  },
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर, मेरे छोटे बच्चे को बुखार है, छह महीने का है, तीन घंटे से रो रहा है।\nडॉक्टर: बच्चे का तापमान कितना है?\nमरीज: 101 degree है सर।\nडॉक्टर: Paracetamol drops 100mg/ml दें, 1.5 ml, हर 6 घंटे में, अधिकतम 4 बार एक दिन में। खाने के बाद दें।\nमरीज: ठीक है सर, धन्यवाद।",
+    "medications": [
+      {
+        "name": "Paracetamol drops",
+        "dosage": "1.5 ml",
+        "frequency": "every 6 hours",
+        "timing": "after food",
+        "duration": "as needed for fever, up to 3 days",
+        "hindi_instruction": "बच्चे को Paracetamol drops 1.5 ml हर 6 घंटे में खाने के बाद दें, अधिकतम 4 बार एक दिन में।"
+      }
+    ],
+    "vitals": [
+      {
+        "type": "temperature",
+        "value": "101",
+        "unit": "fahrenheit"
+      }
+    ],
+    "instructions": [
+      {
+        "text": "Monitor temperature every 4-6 hours",
+        "hindi_text": "हर 4 से 6 घंटे में बच्चे का तापमान चेक करें",
+        "urgency": "routine",
+        "category": "monitoring"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपके 6 महीने के बच्चे को बुखार है। डॉक्टर ने Paracetamol drops 1.5 ml हर 6 घंटे में खाने के बाद लेने को कहा है, अधिकतम 4 बार प्रतिदिन। बच्चे का तापमान 101 डिग्री फारेनहाइट है।",
+    "scenario": "Infant fever 6 months, Paracetamol drops 100mg/ml"
+  },
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर, पेट में गैस रहती है, जलन होती है, खासकर रात को। बहुत दिन हो गए हैं।\nडॉक्टर: Pantoprazole 40mg लो, सुबह खाली पेट, नाश्ते से पहले। दस दिन तक लेना।\nमरीज: ठीक है सर, खाली पेट लेना है ना?\nडॉक्टर: हां, एक बार सुबह। तेल-मसाला कम करो, नियमित खाना खाओ।",
+    "medications": [
+      {
+        "name": "Pantoprazole",
+        "dosage": "40mg",
+        "frequency": "once daily",
+        "timing": "before breakfast",
+        "duration": "10 days",
+        "hindi_instruction": "सुबह नाश्ते से पहले Pantoprazole 40mg की एक गोली खाली पेट लें।"
+      }
+    ],
+    "vitals": [],
+    "instructions": [
+      {
+        "text": "Avoid oily and spicy food",
+        "hindi_text": "तेल और मसालेदार भोजन से बचें",
+        "urgency": "routine",
+        "category": "diet"
+      },
+      {
+        "text": "Eat meals at regular times",
+        "hindi_text": "नियमित समय पर भोजन करें",
+        "urgency": "routine",
+        "category": "lifestyle"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपको पेट में गैस और जलन की समस्या है। डॉक्टर ने Pantoprazole 40mg सुबह खाली पेट दस दिन तक लेने के लिए दी है। तेल-मसाला कम करें और नियमित भोजन करें।",
+    "scenario": "Chronic acidity pet mein gas jalna, Pantoprazole 40mg"
+  },
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर, जांघ में फोड़ा है, पक गया है, बहुत दर्द हो रहा है।\nडॉक्टर: घाव साफ करके एंटीबायोटिक लेने होंगे। Amoxicillin 500mg लो, दिन में तीन बार, खाने के बाद, 5 दिन तक।\nमरीज: ठीक है सर, जरूर।",
+    "medications": [
+      {
+        "name": "Amoxicillin",
+        "dosage": "500mg",
+        "frequency": "thrice daily",
+        "timing": "after food",
+        "duration": "5 days",
+        "hindi_instruction": "खाने के बाद एमोक्सिसिलिन 500mg की एक गोली दिन में तीन बार 5 दिन तक लें।"
+      }
+    ],
+    "vitals": [],
+    "instructions": [
+      {
+        "text": "Keep the area clean and dry",
+        "hindi_text": "इलाके को साफ और सूखा रखें",
+        "urgency": "routine",
+        "category": "hygiene"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपको जांघ में फोड़ा है जो पक गया है। आपको एमोक्सिसिलिन 500mg दिन में तीन बार खाने के बाद 5 दिन तक लेनी है। घाव वाली जगह को साफ और सूखा रखें।",
+    "scenario": "Skin boil phoda pak gaya, Amoxicillin 500mg"
+  },
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर, बहुत दिनों से खांसी है, अब बलगम के साथ खून भी आ रहा है।\nडॉक्टर: आपको TB है। अब आपको DOTS therapy लेनी होगी। Rifampicin 600mg और Isoniazid 300mg एक साथ सुबह खाली पेट लेंगे, रोज एक बार। शुरू से अंत तक, छह महीने तक।\nमरीज: ठीक है सर, लेकिन बहुत डर लग रहा है।\nडॉक्टर: घबराओ नहीं, ठीक हो जाओगे। समय पर दवा लेनी है, नहीं तो बीमारी बढ़ेगी।",
+    "medications": [
+      {
+        "name": "Rifampicin",
+        "dosage": "600mg",
+        "frequency": "once daily",
+        "timing": "morning empty stomach",
+        "duration": "6 months",
+        "hindi_instruction": "सुबह खाली पेट रिफाम्पिसिन 600mg की एक गोली लें।"
+      },
+      {
+        "name": "Isoniazid",
+        "dosage": "300mg",
+        "frequency": "once daily",
+        "timing": "morning empty stomach",
+        "duration": "6 months",
+        "hindi_instruction": "सुबह खाली पेट आईएनएच 300mg की एक गोली लें।"
+      }
+    ],
+    "vitals": [],
+    "instructions": [
+      {
+        "text": "Take medication regularly under DOTS program to cure TB completely",
+        "hindi_text": "टीबी को पूरी तरह ठीक करने के लिए DOTS कार्यक्रम के तहत दवा नियमित लें",
+        "urgency": "urgent",
+        "category": "medication_adherence"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपको खांसी के साथ बलगम में खून आने की शिकायत है, जिसका कारण TB है। आपको रिफाम्पिसिन 600mg और आईएनएच 300mg की दवाएं सुबह खाली पेट रोजाना छह महीने तक लेनी होंगी। दवा नियमित रूप से लें, घबराएं नहीं, आप ठीक हो जाएंगे।",
+    "scenario": "TB cough with blood balgam mein khoon, Rifampicin + INH DOTS therapy"
+  },
+  {
+    "transcript": "डॉक्टर: क्या तकलीफ है?\nमरीज: सर, मुझे मियादी बुखार है... पांच दिन से बुखार आ रहा है, कमजोरी लग रही है।\nडॉक्टर: Cefixime 200mg लो, दिन में दो बार, खाने के बाद। दस दिन तक लेना है। कोई भी डोज मिस न करना।\nमरीज: ठीक है सर, Cefixime की टैबलेट दो बार खाने के बाद लूंगा।",
+    "medications": [
+      {
+        "name": "Cefixime",
+        "dosage": "200mg",
+        "frequency": "twice daily",
+        "timing": "after food",
+        "duration": "10 days",
+        "hindi_instruction": "खाना खाने के बाद सीफिक्सीम 200mg की एक गोली दिन में दो बार लें। 10 दिन तक नियमित लेना है।"
+      }
+    ],
+    "vitals": [],
+    "instructions": [
+      {
+        "text": "Complete the full course of antibiotics and stay hydrated",
+        "hindi_text": "एंटीबायोटिक्स का पूरा कोर्स पूरा करें और खूब पानी पिएं",
+        "urgency": "routine",
+        "category": "medication"
+      }
+    ],
+    "followups": [],
+    "patient_summary_hindi": "आपको मियादी बुखार (टाइफाइड) के लक्षण हैं। आपको सीफिक्सीम 200mg खाने के बाद दिन में दो बार 10 दिन तक लेनी है। पूरा कोर्स पूरा करें और खूब पानी पिएं।",
+    "scenario": "Typhoid fever miyadi bukhar 5 days, Cefixime 200mg"
+  }
+]

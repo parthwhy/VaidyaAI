@@ -33,3 +33,9 @@ Thumbs.db
 
 # Docs extraction (temp file)
 docs_content.txt
+
+# Audio files
+*.mp3
+*.wav
+*.pcm
+

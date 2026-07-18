@@ -92,11 +92,14 @@ def extract_from_chunk(text: str, context: str = "", entities: list = None) -> d
     if not text.strip() or text.strip().startswith("[Audio chunk"):
         return empty_extractions()
 
-    prompt = EXTRACTION_PROMPT.format(
-        text=text,
-        context=context or "This is the first chunk of the session.",
-        entities=", ".join(entities) if entities else "None yet",
+    prompt = EXTRACTION_PROMPT.replace(
+        "{text}", text
+    ).replace(
+        "{context}", context or "This is the first chunk of the session."
+    ).replace(
+        "{entities}", ", ".join(entities) if entities else "None yet"
     )
+
 
     raw = gemma.generate(prompt)
     return safe_parse_json(raw)
